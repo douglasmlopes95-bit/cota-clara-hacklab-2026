@@ -13,6 +13,7 @@ Simulador educativo para o desafio 2 do HackLab Glina 2026, **Quanto vira em dó
 - Descubra quanto falta para a próxima cota. No cenário A, R$ 10.251,48 ainda compram 197 cotas. Com R$ 10.251,49, a compra chega a 198. O botão permite conferir esse limite.
 - Experimente R$ 500 no cenário A. A compra entrega oito cotas e deixa US$ 7,06 disponíveis. Custo total e saldo que sobra aparecem em linhas separadas.
 - Abra o alerta de custo e defina um percentual. Na área **Conferência**, simule o resgate de uma quantidade de cotas para ver as taxas na saída.
+- Na seção **E se o mês apertar?**, informe o que precisa ficar para as contas. Compare apenas o que sobra depois delas. Se quiser, reserve uma margem para imprevistos antes de comparar as cotas.
 
 ## Como reproduzir
 
@@ -50,7 +51,7 @@ As taxas, os documentos e as operações são fictícios. Os três cenários sã
 
 ## Fontes, créditos e uso de IA
 
-O enunciado da Glina fornece os exemplos A e B e a personagem educativa Lina. O cenário C, as regras didáticas do resgate, o projeto visual e os materiais de demonstração foram preparados para esta implementação. [Enunciado do desafio 2](https://www.hacklabglina.com/#quanto-vira-em-dolar) · [Edital HackLab Glina 2026](https://www.hacklabglina.com/assets/docs/Edital_Hacklab_Glina_2026.pdf)
+O enunciado da Glina fornece os exemplos A e B e a personagem educativa Lina. O cenário C, as regras didáticas do resgate, o projeto visual e os materiais de demonstração foram preparados para esta implementação. O complemento de orçamento usa valores que a própria pessoa digita e não consulta contas bancárias. O Banco Central explica que mapear ganhos e despesas ajuda a identificar o que sobra para as prioridades e despesas previsíveis menos frequentes. [Enunciado do desafio 2](https://www.hacklabglina.com/#quanto-vira-em-dolar) · [Cidadania Financeira, Banco Central do Brasil](https://www.bcb.gov.br/meubc/faqs/s/educacao-financeira-sub) · [Edital HackLab Glina 2026](https://www.hacklabglina.com/assets/docs/Edital_Hacklab_Glina_2026.pdf)
 
 O desenvolvimento recebeu assistência de IA (OpenAI Codex) na interpretação do enunciado, criação da interface, motor de cálculo, testes, planilha, exemplos fictícios, documentação e apresentação. Resultados técnicos podem ser reproduzidos. Evidências de participantes só devem ser incluídas após testes realizados com pessoas reais.
 

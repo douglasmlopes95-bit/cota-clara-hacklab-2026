@@ -149,6 +149,57 @@
         '. Descontando ' + brl(r.iofCentavos) + ' de imposto simulado, você recebe ' + brl(r.liquidoReaisCentavos) + '.';
   }
 
+  function simularMes(acao) {
+    const custoInformado = lerReais(el('necessarios').value);
+    const erro = el('erro-necessarios');
+    if (!Number.isSafeInteger(custoInformado) || custoInformado < 0 || custoInformado > motor.maxAporteCentavos) {
+      erro.textContent = 'Informe um valor de R$ 0,00 a R$ 1 bilhão, com vírgula para os centavos.';
+      erro.hidden = false;
+      el('vida-resposta').textContent = 'Corrija o valor das contas do mês para continuar a simulação.';
+      el('resumo-rotina').replaceChildren();
+      return;
+    }
+    if (acao === 'submit') erro.hidden = true;
+    el('necessarios').value = decimal.format(custoInformado / 100);
+    const disponivel = Math.max(0, valor - custoInformado);
+    const proteger = el('reserva').checked;
+    const taxaMargem = el('taxa-reserva').valueAsNumber;
+    if (proteger && (!Number.isFinite(taxaMargem) || taxaMargem < 1 || taxaMargem > 100)) {
+      erro.textContent = 'Escolha uma margem de 1% a 100% do valor que sobra depois das contas.';
+      erro.hidden = false;
+      el('vida-resposta').textContent = 'Corrija a margem antes de calcular o aporte comparativo.';
+      el('resumo-rotina').replaceChildren();
+      return;
+    }
+    const protegido = proteger ? Math.round(disponivel * taxaMargem / 100) : 0;
+    const aporteConsiderado = disponivel - protegido;
+    const comparado = aporteConsiderado > 0 ? motor.aporte(aporteConsiderado, cenario) : motor.aporte(1, cenario);
+    const zero = !aporteConsiderado || comparado.status !== 'ok';
+    const simulado = zero ? { cotas: 0, residualDolaresCentavos: 0, custoTotalReaisCentavos: 0, custoPercentual: 0, devolvidoReaisCentavos: aporteConsiderado } : comparado;
+    el('vida-resposta').textContent = disponivel
+      ? 'Depois das contas declaradas, sobram ' + brl(disponivel) + ' no exemplo. ' +
+        (proteger ? brl(protegido) + ' ficam fora da comparação como margem que você escolheu. ' : '') +
+        (zero ? 'Esse valor não compra uma cota depois das taxas fictícias. A simulação mantém o aporte em reais.' : 'Na tabela atual, esse aporte compra ' + unidades(simulado.cotas) + '.')
+      : 'Esse valor fictício cobre todo o aporte de ' + brl(valor) + '. A simulação não inicia um câmbio.';
+    const linhas = [
+      ['Contas do mês', brl(custoInformado)],
+      ['Disponível antes de investir', brl(disponivel)],
+      ...(proteger ? [['Margem que fica em reais', brl(protegido)]] : []),
+      ['Cotas no cenário ' + cenario, unidades(simulado.cotas)],
+      ['Custos da simulação', brl(simulado.custoTotalReaisCentavos)],
+      ['Sobra depois da compra', zero ? brl(simulado.devolvidoReaisCentavos) : usd(simulado.residualDolaresCentavos)]
+    ];
+    el('resumo-rotina').replaceChildren(...linhas.map(([rotulo, quantia]) => {
+      const caixa = document.createElement('div');
+      const texto = document.createElement('span');
+      texto.textContent = rotulo;
+      const quantiaMostrada = document.createElement('b');
+      quantiaMostrada.textContent = quantia;
+      caixa.append(texto, quantiaMostrada);
+      return caixa;
+    }));
+  }
+
   function abrirCompacto() {
     const r = resultado;
     const pronto = r.status === 'ok';
@@ -184,6 +235,7 @@
     atualizarRecibo();
     montarCenarios();
     mostrarResgate();
+    simularMes('input');
     if (anunciar) el('anuncio').textContent = 'Recibo atualizado. Cenário ' + cenario + ', ' + brl(valor) + ', ' + unidades(resultado.cotas) + '.';
   }
 
@@ -214,6 +266,10 @@
     el('lista-cenarios').querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
   });
   el('form-resgate').addEventListener('submit', evento => { evento.preventDefault(); mostrarResgate(); });
+  el('plano-mes').addEventListener('submit', evento => { evento.preventDefault(); simularMes('submit'); });
+  el('necessarios').addEventListener('input', () => simularMes('input'));
+  el('reserva').addEventListener('change', () => simularMes('input'));
+  el('taxa-reserva').addEventListener('input', () => simularMes('input'));
   el('limite').addEventListener('input', atualizarAlerta);
   el('proxima-teste').addEventListener('click', () => {
     if (valorProximaCota === null) return;

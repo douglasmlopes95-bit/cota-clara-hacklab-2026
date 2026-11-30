@@ -52,6 +52,23 @@
       <details class="detalhes"><summary>Quanto falta para comprar mais uma cota?</summary><div class="interior"><p id="proxima-explicacao"></p><button type="button" class="secundario" id="proxima-teste">Testar esse valor</button></div></details>
       <details class="detalhes"><summary>Conferir os custos e definir um alerta</summary><div class="interior"><p id="composicao"></p><label for="limite">Avise quando o custo passar de (%)</label> <input id="limite" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="Ex. 4" aria-describedby="alerta"><p id="alerta" role="status"></p></div></details>
     </section>
+    <section id="vida-real" class="secao">
+      <div class="linha-titulo"><div><p class="sobretitulo">Entre o plano e o mês real</p><h2>E se o mês apertar?</h2></div></div>
+      <p class="intro">Uma compra ou uma conta inesperada pode mudar a decisão. Simule em reais antes de comparar as cotas.</p>
+      <form id="plano-mes" class="painel rotina" novalidate>
+        <label for="necessarios">Quanto você precisa deixar para as contas do mês?</label>
+        <div class="campo menor"><span>R$</span><input id="necessarios" inputmode="decimal" value="8.000,00" aria-describedby="ajuda-necessarios" maxlength="30"></div>
+        <p class="ajuda" id="ajuda-necessarios">Valor didático. Esta conta acontece antes da simulação do câmbio.</p>
+        <fieldset><legend>Separe uma margem para imprevistos?</legend><label class="opcao"><input type="checkbox" id="reserva"><span>Sim, proteger uma parte do saldo em reais</span></label><label class="opcao"><input id="taxa-reserva" type="number" min="1" max="100" step="1" value="10" aria-label="Percentual da margem para imprevistos"> % do saldo disponível</label></fieldset>
+        <button type="submit" class="secundario">Ver o valor que cabe na simulação</button>
+        <p id="erro-necessarios" class="erro" role="alert" hidden></p>
+      </form>
+      <div class="rotina-resultado painel" id="rotina-resultado" aria-live="polite">
+        <p class="sobretitulo">Exemplo com valores fictícios</p><p id="vida-resposta">Digite o valor das contas do mês para conferir.</p>
+        <div class="resumo-rotina" id="resumo-rotina"></div>
+      </div>
+      <details class="detalhes"><summary>Por que considerar as contas do mês?</summary><div class="interior"><p>O Banco Central recomenda anotar ganhos e despesas, inclusive gastos que não acontecem todos os meses, para entender o que sobra e se está faltando dinheiro. O recurso usa apenas valores que você digita nesta página. Ele não conecta a uma conta, não consulta o orçamento real e não movimenta dinheiro. [Fonte: Banco Central do Brasil](https://www.bcb.gov.br/meubc/faqs/s/educacao-financeira-sub)</p></div></details>
+    </section>
     <section id="comparar" class="secao">
       <div class="linha-titulo"><div><p class="sobretitulo">Comparação</p><h2>Se só o dólar mudar?</h2></div></div>
       <p class="intro">O valor do aporte e as taxas são iguais nos três cenários. Escolha um para abrir o recibo.</p>
@@ -66,6 +83,7 @@
       </div></details>
       <details class="detalhes"><summary>Consultar os parâmetros, a planilha e os documentos fictícios</summary><div class="interior">
         <p>Os três cenários usam imposto simulado de 1% sobre o aporte, acréscimo de 2% no câmbio de compra, tarifa de US$ 10 e preço de US$ 10 por cota. Todos os valores são didáticos.</p>
+        <p>O simulador de contas do mês também é uma comparação educativa em reais. Ele não é recomendação financeira, verificação de solvência ou decisão de investir.</p>
         <p>Arredondamos para centavos a cada etapa. Quando o valor fica exatamente no meio de dois centavos, usamos o maior. Compramos apenas cotas inteiras e mantemos a sobra em dólares. Se o aporte não comprar sequer uma cota, ele fica inteiro em reais.</p>
         <div class="links-apoio"><a href="apoio/conferencia.xlsx" download>Baixar a planilha de conferência</a><a href="apoio/documentos.html">Abrir os documentos e o checklist</a></div>
         <p>O checklist mostra a situação dos documentos de uma pessoa inventada. Uma pendência cadastral aparece separada das taxas e do número de cotas.</p>

@@ -160,7 +160,7 @@
       return;
     }
     if (acao === 'submit') erro.hidden = true;
-    el('necessarios').value = decimal.format(custoInformado / 100);
+      if (acao !== 'input') el('necessarios').value = decimal.format(custoInformado / 100);
     const disponivel = Math.max(0, valor - custoInformado);
     const proteger = el('reserva').checked;
     const taxaMargem = el('taxa-reserva').valueAsNumber;

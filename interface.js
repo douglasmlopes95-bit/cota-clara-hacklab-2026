@@ -148,56 +148,81 @@
         brl(r.cambioEfetivoCentavos) + ' (2% abaixo da base) e chegamos a ' + brl(r.brutoReaisCentavos) +
         '. Descontando ' + brl(r.iofCentavos) + ' de imposto simulado, você recebe ' + brl(r.liquidoReaisCentavos) + '.';
   }
-
-  function simularMes(acao) {
-    const custoInformado = lerReais(el('necessarios').value);
+  function simularMes() {
+    const renda = lerReais(el('renda').value);
+    const contas = lerReais(el('necessarios').value);
+    const farmacia = el('farmacia').checked ? 15000 : 0;
+    const reservar = el('reserva').checked;
+    const taxa = el('taxa-reserva').valueAsNumber;
+    el('opcao-percentual').hidden = !reservar;
+    el('taxa-reserva').disabled = !reservar;
     const erro = el('erro-necessarios');
-    if (!Number.isSafeInteger(custoInformado) || custoInformado < 0 || custoInformado > motor.maxAporteCentavos) {
-      erro.textContent = 'Informe um valor de R$ 0,00 a R$ 1 bilhão, com vírgula para os centavos.';
-      erro.hidden = false;
-      el('vida-resposta').textContent = 'Corrija o valor das contas do mês para continuar a simulação.';
-      el('resumo-rotina').replaceChildren();
-      return;
+    const leituras = [['renda', renda], ['necessarios', contas]];
+    let invalido = '';
+    let mensagem = '';
+    for (const [id, quantia] of leituras) {
+      const valido = Number.isSafeInteger(quantia) && quantia >= 0 && quantia <= motor.maxAporteCentavos;
+      el(id).setAttribute('aria-invalid', String(!valido));
+      if (!valido && !invalido) {
+        invalido = id;
+        mensagem = 'Em “' + (id === 'renda' ? 'Dinheiro para o mês' : 'Contas previstas') + '”, digite de R$ 0,00 a R$ 1 bilhão. Use vírgula para os centavos.';
+      }
     }
-    if (acao === 'submit') erro.hidden = true;
-      if (acao !== 'input') el('necessarios').value = decimal.format(custoInformado / 100);
-    const disponivel = Math.max(0, valor - custoInformado);
-    const proteger = el('reserva').checked;
-    const taxaMargem = el('taxa-reserva').valueAsNumber;
-    if (proteger && (!Number.isFinite(taxaMargem) || taxaMargem < 1 || taxaMargem > 100)) {
-      erro.textContent = 'Escolha uma margem de 1% a 100% do valor que sobra depois das contas.';
-      erro.hidden = false;
-      el('vida-resposta').textContent = 'Corrija a margem antes de calcular o aporte comparativo.';
-      el('resumo-rotina').replaceChildren();
-      return;
+    const taxaInvalida = reservar && (!Number.isInteger(taxa) || taxa < 1 || taxa > 100);
+    el('taxa-reserva').setAttribute('aria-invalid', String(taxaInvalida));
+    if (!invalido && taxaInvalida) {
+      invalido = 'taxa-reserva';
+      mensagem = 'Informe uma porcentagem inteira de 1 a 100 para guardar.';
     }
-    const protegido = proteger ? Math.round(disponivel * taxaMargem / 100) : 0;
-    const aporteConsiderado = disponivel - protegido;
-    const comparado = aporteConsiderado > 0 ? motor.aporte(aporteConsiderado, cenario) : motor.aporte(1, cenario);
-    const zero = !aporteConsiderado || comparado.status !== 'ok';
-    const simulado = zero ? { cotas: 0, residualDolaresCentavos: 0, custoTotalReaisCentavos: 0, custoPercentual: 0, devolvidoReaisCentavos: aporteConsiderado } : comparado;
-    el('vida-resposta').textContent = disponivel
-      ? 'Depois das contas declaradas, sobram ' + brl(disponivel) + ' no exemplo. ' +
-        (proteger ? brl(protegido) + ' ficam fora da comparação como margem que você escolheu. ' : '') +
-        (zero ? 'Esse valor não compra uma cota depois das taxas fictícias. A simulação mantém o aporte em reais.' : 'Na tabela atual, esse aporte compra ' + unidades(simulado.cotas) + '.')
-      : 'Esse valor fictício cobre todo o aporte de ' + brl(valor) + '. A simulação não inicia um câmbio.';
-    const linhas = [
-      ['Contas do mês', brl(custoInformado)],
-      ['Disponível antes de investir', brl(disponivel)],
-      ...(proteger ? [['Margem que fica em reais', brl(protegido)]] : []),
-      ['Cotas no cenário ' + cenario, unidades(simulado.cotas)],
-      ['Custos da simulação', brl(simulado.custoTotalReaisCentavos)],
-      ['Sobra depois da compra', zero ? brl(simulado.devolvidoReaisCentavos) : usd(simulado.residualDolaresCentavos)]
-    ];
-    el('resumo-rotina').replaceChildren(...linhas.map(([rotulo, quantia]) => {
-      const caixa = document.createElement('div');
-      const texto = document.createElement('span');
-      texto.textContent = rotulo;
-      const quantiaMostrada = document.createElement('b');
-      quantiaMostrada.textContent = quantia;
-      caixa.append(texto, quantiaMostrada);
-      return caixa;
-    }));
+    erro.textContent = mensagem;
+    erro.hidden = !invalido;
+    el('resumo-rotina').replaceChildren();
+    el('usar-mes').disabled = true;
+    if (invalido) {
+      el('saldo-mes').textContent = '—';
+      el('vida-resposta').textContent = 'Revise o campo indicado para calcular o saldo.';
+      return 0;
+    }
+
+    const saldoDepoisDasContas = renda - contas - farmacia;
+    const saldoPositivo = Math.max(0, saldoDepoisDasContas);
+    const guardado = reservar ? Math.round(saldoPositivo * taxa / 100) : 0;
+    const aporte = saldoPositivo - guardado;
+    el('saldo-mes').textContent = brl(aporte);
+
+    function linha(rotulo, conteudo) {
+      const item = document.createElement('div');
+      const titulo = document.createElement('dt');
+      titulo.textContent = rotulo;
+      const montante = document.createElement('dd');
+      montante.textContent = conteudo;
+      item.append(titulo, montante);
+      el('resumo-rotina').append(item);
+    }
+    if (farmacia) linha('Despesa de farmácia', brl(farmacia));
+    if (reservar) linha('Guardado em reais', brl(guardado));
+    if (aporte === 0) {
+      el('vida-resposta').textContent = saldoDepoisDasContas < 0
+        ? 'Faltam ' + brl(-saldoDepoisDasContas) + ' para cobrir as despesas deste mês. Não há saldo para converter.'
+        : guardado ? 'Você guardou todo o saldo em reais. Nenhum valor será convertido.'
+        : 'As despesas ocupam todo o dinheiro do mês. Nenhum valor será convertido.';
+    } else {
+      const simulacao = motor.aporte(aporte, cenario);
+      el('vida-resposta').textContent = simulacao.status === 'ok'
+        ? 'No cenário ' + cenario + ', esse saldo compra ' + unidades(simulacao.cotas) + '.'
+        : 'Ainda não cabe uma cota no cenário ' + cenario + '. O saldo fica em reais, sem cobrança.';
+      linha('Custo total', brl(simulacao.custoTotalReaisCentavos));
+      linha('Saldo após a compra', simulacao.status === 'ok' ? usd(simulacao.residualDolaresCentavos) : brl(aporte));
+      el('usar-mes').disabled = false;
+    }
+    if (farmacia) {
+      const saldoSemFarmacia = Math.max(0, renda - contas);
+      const aporteSemFarmacia = saldoSemFarmacia - (reservar ? Math.round(saldoSemFarmacia * taxa / 100) : 0);
+      if (aporteSemFarmacia > 0) {
+        linha('Sem a ida à farmácia', brl(aporteSemFarmacia) + ' · ' + unidades(motor.aporte(aporteSemFarmacia, cenario).cotas));
+      }
+    }
+    return aporte;
   }
 
   function abrirCompacto() {
@@ -235,7 +260,7 @@
     atualizarRecibo();
     montarCenarios();
     mostrarResgate();
-    simularMes('input');
+    simularMes();
     if (anunciar) el('anuncio').textContent = 'Recibo atualizado. Cenário ' + cenario + ', ' + brl(valor) + ', ' + unidades(resultado.cotas) + '.';
   }
 
@@ -266,10 +291,16 @@
     el('lista-cenarios').querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
   });
   el('form-resgate').addEventListener('submit', evento => { evento.preventDefault(); mostrarResgate(); });
-  el('plano-mes').addEventListener('submit', evento => { evento.preventDefault(); simularMes('submit'); });
-  el('necessarios').addEventListener('input', () => simularMes('input'));
-  el('reserva').addEventListener('change', () => simularMes('input'));
-  el('taxa-reserva').addEventListener('input', () => simularMes('input'));
+  el('plano-mes').addEventListener('input', simularMes);
+  el('plano-mes').addEventListener('submit', evento => {
+    evento.preventDefault();
+    const saldo = simularMes();
+    if (saldo <= 0) return;
+    valor = saldo;
+    atualizar(true);
+    el('titulo-recibo').focus();
+    el('recibo').scrollIntoView({ block: 'start' });
+  });
   el('limite').addEventListener('input', atualizarAlerta);
   el('proxima-teste').addEventListener('click', () => {
     if (valorProximaCota === null) return;

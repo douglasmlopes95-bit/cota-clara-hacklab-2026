@@ -13,7 +13,7 @@ Simulador educativo para o desafio 2 do HackLab Glina 2026, **Quanto vira em dó
 - Descubra quanto falta para a próxima cota. No cenário A, R$ 10.251,48 ainda compram 197 cotas. Com R$ 10.251,49, a compra chega a 198. O botão permite conferir esse limite.
 - Experimente R$ 500 no cenário A. A compra entrega oito cotas e deixa US$ 7,06 disponíveis. Custo total e saldo que sobra aparecem em linhas separadas.
 - Abra o alerta de custo e defina um percentual. Na área **Conferência**, simule o resgate de uma quantidade de cotas para ver as taxas na saída.
-- Na seção **E se o mês apertar?**, informe o que precisa ficar para as contas. Compare apenas o que sobra depois delas. Se quiser, reserve uma margem para imprevistos antes de comparar as cotas.
+- Na seção **E se o mês apertar?**, o exemplo começa com R$ 3.000 para o mês e R$ 2.500 em contas. No cenário A, o saldo de R$ 500 compra oito cotas. Marque a despesa de R$ 150 na farmácia e abra o recibo do saldo de R$ 350. Agora são cinco cotas, R$ 60,30 em custos e US$ 7,94 disponíveis em dólares. Você também pode mudar a renda e as contas ou separar uma reserva em reais. Se faltar dinheiro para as despesas, a tela mostra quanto falta.
 
 ## Como reproduzir
 

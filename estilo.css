@@ -48,24 +48,29 @@ h2 { font-size: clamp(2rem, 4vw, 3.1rem); }
 .painel { background: #fff; border: 1px solid var(--line); }
 .entrada, .resultado { padding: clamp(1.25rem, 3.5vw, 2.15rem); }
 .entrada { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
-.rotina { padding: clamp(1.1rem, 3vw, 1.7rem); max-width: 47rem; display: grid; gap: .45rem; }
+.atalho-mes { margin-top: .8rem; text-underline-offset: .2rem; font-size: .95rem; }
+.plano-grid { display: grid; grid-template-columns: 1fr 1.14fr; gap: 1rem; }
+.rotina { padding: clamp(1.1rem, 3vw, 1.7rem); display: grid; align-content: start; gap: .35rem; }
 .rotina > label, .rotina legend { font-weight: 650; }
+.rotina > .campo + label { margin-top: .7rem; }
 .rotina .campo { max-width: 25rem; }
 .rotina .campo input { font-size: clamp(1.4rem,3vw,2rem); }
-.rotina fieldset { border: 0; padding: .65rem 0 0; margin: 0; display: flex; gap: .7rem 1rem; flex-wrap: wrap; }
+.rotina fieldset { border: 0; padding: 0; margin: .9rem 0 0; display: grid; gap: .3rem; min-width: 0; }
 .rotina legend { margin-bottom: .4rem; }
-.opcao { display: inline-flex; align-items: center; gap: .45rem; color: var(--body); }
-.opcao input { accent-color: var(--green); width: 1rem; height: 1rem; }
-.opcao input[type="number"] { width: 3.7rem; padding: .3rem; border: 1px solid #8ca18e; border-radius: .4rem; color: var(--ink); }
-.rotina > button { justify-self: start; margin-top: .35rem; }
-.rotina-resultado { margin-top: .8rem; padding: clamp(1.1rem, 3vw, 1.7rem); border-left: 4px solid #718b48; }
-.rotina-resultado .sobretitulo { margin-bottom: .4rem; }
+.opcao { display: flex; min-height: 2.75rem; align-items: center; gap: .55rem; color: var(--body); cursor: pointer; }
+.opcao[hidden] { display: none; }
+.opcao input { accent-color: var(--green); flex-shrink: 0; }
+.opcao input[type="checkbox"] { width: 1.15rem; height: 1.15rem; }
+.opcao input[type="number"] { width: 4.4rem; padding: .35rem; border: 1px solid #8ca18e; border-radius: .4rem; color: var(--ink); }
+.rotina-resultado { padding: clamp(1.1rem, 3vw, 1.7rem); background: #eaf0e3; display: flex; flex-direction: column; align-items: stretch; }
+.rotina-resultado h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+.saldo-mes { margin: .25rem 0 .45rem; font-family: Georgia, serif; font-size: clamp(2rem, 4.8vw, 3.5rem); line-height: 1.15; letter-spacing: -.04em; overflow-wrap: anywhere; }
 #vida-resposta { font-size: 1.04rem; }
-.resumo-rotina { display: flex; flex-wrap: wrap; gap: .55rem 1.4rem; margin-top: .8rem; color: var(--body); }
-.resumo-rotina div { min-width: 10rem; }
-.resumo-rotina span, .resumo-rotina b { display: block; }
-.resumo-rotina span { font-size: .9rem; }
-.resumo-rotina b { font-size: 1.08rem; margin-top: .12rem; }
+.resumo-rotina { margin: .8rem 0; color: var(--body); }
+.resumo-rotina div { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; padding: .4rem 0; border-top: 1px solid #c4d1c0; }
+.resumo-rotina dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.rotina-resultado button { margin-top: auto; }
+.principal:disabled { background: #d7e0d4; color: #46564a; cursor: default; }
 .entrada label { font-size: 1.15rem; font-weight: 650; }
 .campo { display: flex; gap: .55rem; align-items: baseline; width: 100%; border-bottom: 2px solid #698371; padding: .45rem 0 .15rem; margin-top: .3rem; }
 .campo:focus-within { border-color: #346640; }
@@ -154,7 +159,7 @@ dialog::backdrop { background: rgba(17, 44, 37, .65); }
   .barra, main, footer { width: min(100% - 2rem, 65rem); }
   .barra { min-height: 3.8rem; } nav { gap: .75rem; } nav a { font-size: .875rem; }
   .marca { font-size: 1.25rem; gap: .45rem; } .simbolo { height: 1.45rem; width: 1.45rem; }
-  .simulador { grid-template-columns: 1fr; }
+  .simulador, .plano-grid { grid-template-columns: minmax(0, 1fr); }
   .cenarios { grid-template-columns: 1fr; } .cenario { gap: .05rem; }
   .cenario strong { margin-top: 0; }
   .etapas { padding: 0 1rem; } .etapas li { gap: .2rem .6rem; grid-template-columns: auto 1fr; }

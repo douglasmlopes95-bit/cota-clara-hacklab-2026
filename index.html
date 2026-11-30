@@ -20,7 +20,7 @@
     <div class="cabecalho">
       <p class="sobretitulo"><span></span> Simulador educativo</p>
       <h1>Quanto vira em dólar?</h1>
-      <p>Descubra quantas cotas cabem no seu aporte, quanto vai para taxas e quanto sobra em dólares.</p>
+      <p>Uma cota é uma pequena parte de um investimento. Aqui, cada parte custa US$ 10. Veja quantas você compraria com um valor em reais.</p>
     </div>
     <noscript>Ative o JavaScript para simular um valor.</noscript>
     <div class="simulador">
@@ -37,7 +37,7 @@
         <div class="resultado-topo"><p id="titulo-resultado">Seu aporte compra</p><span class="selo" id="cenario-atual">Cenário A</span></div>
         <div class="quantidade"><strong id="cotas">—</strong> <span id="unidade-cotas">cotas</span></div>
         <p id="resumo">Calculando o recibo…</p>
-        <div class="resultado-notas"><div><span>Custo total</span><b id="custo">—</b></div><div><span>Saldo que sobra</span><b id="sobra">—</b></div></div>
+        <div class="resultado-notas"><div><span>Custo total</span><b id="custo">—</b></div><div><span>Saldo que sobra</span><b id="sobra">—</b><span id="sobra-equivalente"></span></div></div>
       </section>
     </div>
     <p id="anuncio" class="sr" role="status"></p>
@@ -88,7 +88,7 @@
     <section id="conferir" class="secao">
       <div class="linha-titulo"><div><p class="sobretitulo">Conferência</p><h2>Confira por conta própria</h2></div></div>
       <details class="detalhes"><summary>Simular o caminho de volta, de cotas a reais</summary><div class="interior">
-        <p>Este resgate fictício usa a cotação do cenário selecionado e vende apenas cotas inteiras. O saldo em dólar do recibo permanece separado.</p>
+        <p>Ao resgatar, você vende as cotas por dólares. A simulação desconta a tarifa, troca os dólares restantes por reais e desconta o imposto. O saldo em dólares que sobrou da compra fica separado.</p>
         <form id="form-resgate" novalidate><label for="num-resgate">Quantas cotas quer resgatar?</label><div class="linha-form"><input id="num-resgate" type="text" inputmode="numeric" value="197" maxlength="12"><button type="submit" class="secundario">Conferir resgate</button></div></form><p id="resgate-saida" role="status"></p>
       </div></details>
       <details class="detalhes"><summary>Consultar os parâmetros, a planilha e os documentos fictícios</summary><div class="interior">

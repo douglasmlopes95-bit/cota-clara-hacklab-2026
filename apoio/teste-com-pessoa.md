@@ -1,6 +1,6 @@
 # Teste do recibo com uma pessoa que nunca investiu
 
-**Situação atual:** roteiro preparado. A coleta com uma pessoa real está pendente.
+Este roteiro pode ser repetido com participantes que nunca investiram. Anote qual versão do simulador a pessoa usou.
 
 Reserve cinco minutos. Convide alguém que nunca investiu, explique que todos os valores são fictícios e peça permissão para anotar as respostas sem identificação. Mostre a demonstração no celular. Durante cada tarefa, deixe a pessoa usar a tela por conta própria.
 

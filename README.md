@@ -45,7 +45,7 @@ No caminho inverso, vendemos cotas inteiras ao preço didático de US$ 10. Desco
 
 Os testes automatizados verificam os dois exemplos do enunciado, o terceiro cenário, arredondamento de meio centavo, limite para a primeira e a próxima cota, resgate e conciliação. A conferência no navegador reproduziu 197 cotas no cenário A, 179 no B e a preservação integral de um aporte fictício de R$ 0,01. O botão da próxima cota elevou o aporte a R$ 10.251,49 e o recibo passou a 198 cotas. Em uma janela de 375 × 667 pixels, o recibo de bolso do caso A coube sem rolagem interna.
 
-A validação com uma pessoa que nunca investiu está pendente. O roteiro na pasta `apoio` permite registrar se ela distingue custos de saldo disponível e se consegue explicar a diferença entre os cenários sem orientação.
+O roteiro na pasta `apoio` permite observar se quem nunca investiu consegue distinguir os custos do saldo disponível. Oriente quem conduz o teste a registrar separadamente a primeira resposta e o que a pessoa conseguiu explicar depois de receber ajuda.
 
 As taxas, os documentos e as operações são fictícios. Os três cenários são estáticos. O simulador não consulta cotações atuais, envia ordens, identifica pessoas nem armazena o recibo em servidor. Ao compartilhar o link, o valor fictício escolhido e o cenário ficam visíveis na URL.
 

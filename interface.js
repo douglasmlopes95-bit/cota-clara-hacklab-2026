@@ -9,6 +9,7 @@
   const usd = centavos => 'US$ ' + decimal.format(centavos / 100);
   const percentual = valor => decimal.format(valor) + '%';
   const unidades = n => inteiro.format(n) + (n === 1 ? ' cota' : ' cotas');
+  const saldoNaCotacaoBase = r => Math.round(r.residualDolaresCentavos * r.cotacaoCentavos / 100);
   const parametros = new URLSearchParams(location.search);
   let cenario = motor.cenarios.some(s => s.id === parametros.get('cenario')) ? parametros.get('cenario') : 'A';
   const valorLink = Number(parametros.get('centavos'));
@@ -50,9 +51,12 @@
     el('cenario-atual').textContent = 'Cenário ' + cenario;
     el('cotas').textContent = inteiro.format(r.cotas);
     el('unidade-cotas').textContent = r.cotas === 1 ? 'cota' : 'cotas';
-    el('resumo').textContent = ok ? 'Cada cota custa US$ 10,00 neste exemplo.' : 'O valor fica disponível em reais.';
+    el('resumo').textContent = ok
+      ? 'Na compra, ' + brl(r.cambioEfetivoCentavos) + ' compram US$ 1. Cada US$ 10 disponíveis após a tarifa compram uma cota.'
+      : 'O aporte fica inteiro em reais. Para comprar a primeira cota, os dólares precisam cobrir a tarifa e os US$ 10 da cota.';
     el('custo').textContent = brl(r.custoTotalReaisCentavos) + ' · ' + percentual(r.custoPercentual);
     el('sobra').textContent = ok ? usd(r.residualDolaresCentavos) : brl(r.devolvidoReaisCentavos);
+    el('sobra-equivalente').textContent = ok ? 'Equivale a ' + brl(saldoNaCotacaoBase(r)) + ' na cotação-base.' : '';
     el('fala').textContent = ok
       ? 'Você partiu de ' + brl(valor) + '. Vamos conferir o câmbio, as taxas e o que sobrou.'
       : 'Neste cenário, o aporte é pequeno para cobrir a tarifa e comprar a primeira cota.';
@@ -60,7 +64,7 @@
     if (ok) {
       linhas.push(
         ['Imposto simulado', 'Separamos 1% do aporte (' + brl(r.iofCentavos) + '). Este é o saldo que seguirá para o câmbio.', brl(r.saldoReaisCentavos)],
-        ['Conversão em dólares', 'Cada dólar parte de ' + brl(r.cotacaoCentavos) + ' e custa ' + brl(r.cambioEfetivoCentavos) + ' após o acréscimo de 2%. Dividimos o saldo por esse preço.', usd(r.dolaresCentavos)],
+        ['De reais para dólares', 'US$ 1 vale ' + brl(r.cotacaoCentavos) + ' na cotação-base. Na compra, custa ' + brl(r.cambioEfetivoCentavos) + ' com o acréscimo de 2%. Para descobrir quantos dólares entram, dividimos ' + brl(r.saldoReaisCentavos) + ' por ' + decimal.format(r.cambioEfetivoCentavos / 100) + '.', usd(r.dolaresCentavos)],
         ['Tarifa da operação', 'Descontamos ' + usd(r.taxaDolaresCentavos) + ' uma vez. Este é o saldo disponível para comprar cotas.', usd(r.liquidoDolaresCentavos)],
         ['Compra de cotas inteiras', 'Dividimos por US$ 10,00. Depois da compra, ' + usd(r.residualDolaresCentavos) + ' fica em dólares na conta fictícia.', unidades(r.cotas)]
       );
@@ -69,9 +73,9 @@
     }
     mostrarEtapas(linhas);
     const cotasEmReais = r.cotas * 10 * r.cotacaoCentavos;
-    const sobraEmReais = valor - cotasEmReais - r.custoTotalReaisCentavos;
+    const sobraEmReais = ok ? saldoNaCotacaoBase(r) : valor;
     el('equacao').textContent = ok
-      ? 'Ao câmbio-base, a conta fecha em ' + brl(valor) + ' = ' + brl(cotasEmReais) + ' em cotas + ' + brl(sobraEmReais) + ' de saldo + ' + brl(r.custoTotalReaisCentavos) + ' de custos.'
+      ? 'O saldo ficou em dólares. Para ler o mesmo saldo em reais, multiplicamos ' + usd(r.residualDolaresCentavos) + ' pela cotação-base de ' + brl(r.cotacaoCentavos) + ' por dólar. Isso equivale a ' + brl(sobraEmReais) + '. A conta fecha em ' + brl(valor) + ' = ' + brl(cotasEmReais) + ' em cotas + ' + brl(sobraEmReais) + ' de saldo + ' + brl(r.custoTotalReaisCentavos) + ' de custos.'
       : 'Saldo disponível de ' + brl(valor) + '. Custos de R$ 0,00.';
     [['barra-cotas', cotasEmReais], ['barra-sobra', sobraEmReais], ['barra-custos', r.custoTotalReaisCentavos]].forEach(([id, parcela]) => {
       el(id).style.width = (100 * parcela / valor) + '%';
@@ -144,8 +148,8 @@
     el('resgate-saida').textContent = r.status === 'insuficiente'
       ? 'A tarifa consumiria todo o resgate. Você mantém ' + unidades(n) + ' e paga R$ 0,00.'
       : 'No cenário ' + cenario + ', ' + unidades(n) + ' valem ' + usd(r.brutoDolaresCentavos) + '. Após a tarifa de ' +
-        usd(r.taxaDolaresCentavos) + ', restam ' + usd(r.liquidoDolaresCentavos) + '. Vendemos cada dólar a ' +
-        brl(r.cambioEfetivoCentavos) + ' (2% abaixo da base) e chegamos a ' + brl(r.brutoReaisCentavos) +
+        usd(r.taxaDolaresCentavos) + ', restam ' + usd(r.liquidoDolaresCentavos) + '. Na volta, cada US$ 1 vendido rende ' +
+        brl(r.cambioEfetivoCentavos) + ' (2% abaixo da base). Multiplicamos os dólares por essa cotação e chegamos a ' + brl(r.brutoReaisCentavos) +
         '. Descontando ' + brl(r.iofCentavos) + ' de imposto simulado, você recebe ' + brl(r.liquidoReaisCentavos) + '.';
   }
   function simularMes() {
@@ -231,8 +235,8 @@
     el('compacto-entrada').textContent = 'Cenário ' + cenario + ' · Aporte de ' + brl(valor);
     const linhas = pronto ? [
       ['Imposto simulado (1%)', brl(r.iofCentavos)],
-      ['Dólar com acréscimo de 2%', brl(r.cambioEfetivoCentavos)],
-      ['Valor convertido', usd(r.dolaresCentavos)],
+      ['Para comprar US$ 1', brl(r.cambioEfetivoCentavos)],
+      ['Após trocar reais por dólares', usd(r.dolaresCentavos)],
       ['Tarifa fixa', usd(r.taxaDolaresCentavos)],
       ['Cotas a US$ 10', unidades(r.cotas)],
       ['Saldo disponível', usd(r.residualDolaresCentavos)],
@@ -246,7 +250,7 @@
       return [termo, definicao];
     }));
     el('compacto-fala').textContent = pronto
-      ? 'O custo reúne imposto, câmbio e tarifa. O saldo que sobrou continua seu. — Lina'
+      ? 'O saldo fica em dólares. Para saber quanto ele representa em reais, multiplique ' + usd(r.residualDolaresCentavos) + ' por ' + decimal.format(r.cotacaoCentavos / 100) + '. São ' + brl(saldoNaCotacaoBase(r)) + ' na cotação-base. — Lina'
       : 'O aporte não cobre a tarifa e a primeira cota. Seu dinheiro continua em reais. — Lina';
     el('compacto').showModal();
   }

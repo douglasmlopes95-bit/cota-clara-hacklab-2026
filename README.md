@@ -2,7 +2,7 @@
 
 Simulador educativo para o desafio 2 do HackLab Glina 2026, **Quanto vira em dólar?** Uma pessoa que está fazendo seu primeiro aporte digita um valor fictício em reais e confere o caminho até as cotas. A demonstração abre no navegador, sem cadastro.
 
-[Abrir a demonstração](https://douglasmlopes95-bit.github.io/cota-clara-hacklab-2026/) · [Ver os slides](https://douglasmlopes95-bit.github.io/cota-clara-hacklab-2026/pitch.html)
+[Abrir a demonstração](https://douglasmlopes95-bit.github.io/cota-clara-hacklab-2026/) · [Assistir ao vídeo de 1 min 52 s ou ver os slides](https://douglasmlopes95-bit.github.io/cota-clara-hacklab-2026/pitch.html)
 
 **Experimente com R$ 10.200.** O cenário A entrega 197 cotas. Ao trocar apenas o câmbio-base de R$ 5,00 para R$ 5,50, o cenário B entrega 179. O recibo mostra o que mudou e quanto cada etapa custou.
 

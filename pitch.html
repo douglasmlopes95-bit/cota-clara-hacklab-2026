@@ -11,7 +11,11 @@
     .wrap{max-width:70rem;margin:auto;padding:0 clamp(1.1rem,5vw,4rem)}
     header,nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
     .brand{font:bold 1.65rem Georgia,serif;letter-spacing:-.05em}.sub,.kicker,.count{color:var(--muted);font-size:.9rem}
-    main{padding:clamp(1.8rem,5vw,4rem) 0 2rem}
+    main{padding:clamp(1.4rem,4vw,3rem) 0 2rem}
+    video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--ink);border-radius:.8rem}
+    .video-title{font-size:clamp(2.1rem,4.8vw,3.9rem);max-width:none;margin-top:0}
+    .video-links{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1.5rem;margin:.7rem 0 1.3rem}.video-links a{padding:.5rem 0}
+    details.slides{border-top:1px solid var(--line);padding-top:1rem}details.slides>summary{font-weight:650;cursor:pointer;padding:.5rem 0}
     h1,h2{font:normal clamp(2.1rem,5.2vw,4.4rem)/1.02 Georgia,serif;letter-spacing:-.047em;margin:.5rem 0 1.2rem;max-width:17ch;text-wrap:balance}
     .lead{font-size:clamp(1.02rem,2vw,1.3rem);max-width:53ch;margin:0 0 1.45rem}
     .pair,.cols{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
@@ -33,16 +37,33 @@
     button{background:transparent;color:var(--ink)}button:last-child{background:var(--ink);color:var(--paper)}button:disabled{opacity:.35;cursor:default}
     [hidden]{display:none!important}:focus-visible{outline:3px solid #14725e;outline-offset:3px}
     @media(max-width:39rem){.cols{grid-template-columns:1fr}.sub{font-size:.8rem}th,td{padding:.5rem .25rem;font-size:.88rem}.tile{padding:.85rem}.step{font-size:.95rem}}
-    @media print{@page{size:A4 landscape;margin:12mm}.wrap{max-width:none;padding:0}header,nav{display:none}main{padding:0}.slide,.slide[hidden]{display:block!important;break-after:page}.slide:last-child{break-after:auto}h1,h2{font-size:42pt}.closing,.tile{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+    @media print{@page{size:A4 landscape;margin:12mm}.wrap{max-width:none;padding:0}header,nav,.pitch-video,.slides>summary{display:none}main{padding:0}.slide,.slide[hidden]{display:block!important;break-after:page}.slide:last-child{break-after:auto}h1,h2{font-size:42pt}.closing,.tile{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
   </style>
 </head>
 <body>
   <div class="wrap">
     <header><span class="brand">Cota Clara</span><span class="sub">HackLab Glina 2026 · Desafio 2</span></header>
     <main>
+      <section class="pitch-video" aria-labelledby="titulo-pitch">
+        <h1 id="titulo-pitch" class="video-title">Quando a farmácia muda o aporte</h1>
+        <video controls playsinline preload="metadata" poster="apoio/pitch-capa.jpg" aria-labelledby="titulo-pitch">
+          <source src="apoio/cota-clara-pitch.mp4" type="video/mp4">
+          <track kind="captions" src="apoio/pitch-legendas.vtt" srclang="pt-BR" label="Português (Brasil)">
+          <a href="apoio/cota-clara-pitch.mp4">Assistir ao vídeo em MP4</a>
+        </video>
+        <div class="video-links"><a href="index.html#vida-real">Experimentar o orçamento do mês</a><a href="apoio/cota-clara-pitch.mp4">Abrir apenas o vídeo</a></div>
+      </section>
+      <details class="slides"><summary>Ver os slides e os números da simulação</summary>
+      <section class="slide" aria-labelledby="s0">
+        <div class="kicker">Um mês fictício</div>
+        <h2 id="s0">O que muda quando aparece uma conta de farmácia?</h2>
+        <p class="lead">Entram R$ 3.000 e as contas somam R$ 2.500. Restam R$ 500. Uma despesa de R$ 150 reduz esse valor para R$ 350.</p>
+        <div class="pair"><div class="tile">Antes da farmácia<span class="value">8</span>cotas no cenário A</div><div class="tile alt">Depois da farmácia<span class="value">5</span>cotas no cenário A</div></div>
+        <p class="note">No segundo recibo, os custos somam R$ 60,30 e sobram US$ 7,94. O saldo em dólar continua disponível na simulação.</p>
+      </section>
       <section class="slide" aria-labelledby="s1">
         <div class="kicker">O primeiro aporte</div>
-        <h1 id="s1">R$ 10.200 compram 197 ou 179 cotas?</h1>
+        <h2 id="s1">R$ 10.200 compram 197 ou 179 cotas?</h2>
         <p class="lead">As duas respostas estão certas. Para quem investe pela primeira vez, o número final deixa uma dúvida: o que mudou entre uma conta e outra?</p>
         <div class="pair">
           <div class="tile">Cenário A<span class="value">197</span>cotas de US$ 10</div>
@@ -87,13 +108,14 @@
           <div class="kicker">Experimente o Cota Clara</div>
           <h2 id="s5">Quanto sobra de um aporte de R$ 500?</h2>
           <p class="lead">Digite o valor, abra o recibo e confira quantas cotas ele compra. Depois, mude só o cenário e veja qual linha mudou.</p>
-          <a class="action" href="index.html">Abrir o simulador</a>
+          <a class="action" href="index.html?centavos=50000&amp;cenario=A&amp;recibo=1#recibo">Abrir o recibo de R$ 500</a>
         </div>
       </section>
-    </main>
     <nav hidden aria-label="Controles da apresentação">
       <button id="prev" type="button">Anterior</button><span class="count" aria-live="polite" aria-atomic="true"></span><button id="next" type="button">Próximo</button>
     </nav>
+      </details>
+    </main>
   </div>
   <script>
     const slides = Array.from(document.querySelectorAll('.slide'));
@@ -106,12 +128,12 @@
       prev.disabled = current === 0;
       next.disabled = current === slides.length - 1;
       document.querySelector('.count').textContent = 'Slide ' + (current + 1) + ' de ' + slides.length;
-      window.scrollTo(0, 0);
+      if (document.querySelector('.slides').open) document.querySelector('.slides').scrollIntoView({block:'start'});
     }
     prev.addEventListener('click', () => show(current - 1));
     next.addEventListener('click', () => show(current + 1));
     document.addEventListener('keydown', event => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (!document.querySelector('.slides').contains(event.target) || event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key === 'ArrowRight' || event.key === 'PageDown') show(current + 1);
       else if (event.key === 'ArrowLeft' || event.key === 'PageUp') show(current - 1);
       else if (event.key === 'Home') show(0);
@@ -121,6 +143,9 @@
     });
     show(0);
     document.querySelector('nav').hidden = false;
+    let openBeforePrint;
+    window.addEventListener('beforeprint', () => { const deck = document.querySelector('.slides'); openBeforePrint = deck.open; deck.open = true; });
+    window.addEventListener('afterprint', () => { document.querySelector('.slides').open = openBeforePrint; });
   </script>
 </body>
 </html>

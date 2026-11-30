@@ -16,6 +16,9 @@
   let valor = Number.isSafeInteger(valorLink) && valorLink > 0 && valorLink <= motor.maxAporteCentavos ? valorLink : 1020000;
   let resultado;
   let valorProximaCota;
+  let passoLina = -1;
+  let guiaConcluido = false;
+  let roteiroLina = [];
 
   function lerReais(texto) {
     const limpo = texto.trim().replace(/^R\$\s*/, '');
@@ -45,6 +48,107 @@
     }));
   }
 
+  function prepararGuia(r) {
+    const preco = brl(r.cambioEfetivoCentavos);
+    const base = brl(r.cotacaoCentavos);
+    const inicial = {
+      titulo: 'Por onde começa a compra?',
+      texto: 'Você escolheu ' + brl(r.aporteCentavos) + ' no cenário ' + cenario + '. Uma cota é uma parte do investimento. Aqui, cada parte custa ' + usd(motor.precoCotaDolaresCentavos) + '.',
+      pose: 'cofrinho', linha: 0
+    };
+    if (r.status !== 'ok') return [inicial, {
+      titulo: 'Onde ficou o seu dinheiro?',
+      texto: 'O valor precisa cobrir a tarifa de ' + usd(motor.taxaFixaDolaresCentavos) + ' e pelo menos uma cota. Como isso não aconteceu, a compra foi encerrada.',
+      pose: 'pensando', linha: 1,
+      pergunta: 'Em que moeda você termina esta simulação?',
+      opcoes: ['Em dólares, depois da tarifa', 'Em reais, com o valor inteiro'],
+      certa: 1, acerto: 'Isso! Os ' + brl(r.devolvidoReaisCentavos) + ' continuam em reais e o custo foi zero.',
+      dica: 'Olhe a linha “Aporte preservado”. O simulador encerrou antes de trocar moedas e cobrar a tarifa.'
+    }];
+    const temSobra = r.residualDolaresCentavos > 0;
+    return [inicial, {
+      titulo: 'Quanto custa um dólar?',
+      texto: 'O imposto simulado separou ' + brl(r.iofCentavos) + '. Dos ' + brl(r.aporteCentavos) + ' iniciais, ' + brl(r.saldoReaisCentavos) + ' seguem para o câmbio.',
+      pose: 'explicando', linha: 2,
+      pergunta: 'Com o acréscimo de 2%, qual preço o recibo usa para comprar US$ 1?',
+      opcoes: [base, preco], certa: 1,
+      acerto: 'Isso! Dividindo ' + brl(r.saldoReaisCentavos) + ' por ' + preco + ' por dólar, entram ' + usd(r.dolaresCentavos) + ' antes da tarifa.',
+      dica: base + ' é a cotação-base. A compra inclui mais 2%. Tente o preço que inclui esse acréscimo.'
+    }, {
+      titulo: 'O que ficou no saldo?',
+      texto: 'Depois da tarifa de ' + usd(r.taxaDolaresCentavos) + ', ficaram ' + usd(r.liquidoDolaresCentavos) + ' para comprar ' + unidades(r.cotas) + '.',
+      pose: 'pensando', linha: 4,
+      pergunta: temSobra ? 'A sobra aparece como ' + usd(r.residualDolaresCentavos) + ' e ' + brl(saldoNaCotacaoBase(r)) + '. O que isso significa?' : 'O saldo em dólares terminou em zero. Por quê?',
+      opcoes: temSobra ? ['É o mesmo saldo em duas moedas', 'São dois saldos para somar'] : ['Todo o valor após a tarifa virou cotas', 'Todo o aporte foi usado para pagar taxas'],
+      certa: 0,
+      acerto: temSobra ? 'Exato. Você tem ' + usd(r.residualDolaresCentavos) + ' na conta fictícia. Ao câmbio-base de ' + base + ', esse saldo equivale a ' + brl(saldoNaCotacaoBase(r)) + '.' : 'Isso! Os ' + usd(r.liquidoDolaresCentavos) + ' disponíveis compraram exatamente ' + unidades(r.cotas) + '.',
+      dica: temSobra ? 'A sobra fica na conta em dólares. O valor em reais serve para comparar. Conte esse dinheiro uma vez.' : 'Confira a quantidade de cotas compradas. O saldo após a tarifa correspondia a um número inteiro de cotas.'
+    }];
+  }
+
+  function poseLina(nome) {
+    el('lina-pose').src = 'apoio/lina/' + nome + '.webp';
+  }
+
+  function mostrarGuia(focar = false) {
+    const aberto = passoLina >= 0;
+    const passo = roteiroLina[passoLina];
+    el('lina-iniciar').hidden = aberto;
+    el('lina-iniciar').setAttribute('aria-expanded', String(aberto));
+    el('lina-iniciar').textContent = guiaConcluido ? 'Rever o guia' : 'Começar o guia';
+    el('lina-painel').hidden = !aberto;
+    el('lina-progresso').textContent = aberto ? ' · Etapa ' + (passoLina + 1) + ' de ' + roteiroLina.length + ' · Cenário ' + cenario : '';
+    el('lina-titulo').textContent = aberto ? passo.titulo : guiaConcluido ? 'Você percorreu o recibo.' : 'Vamos ler seu recibo?';
+    el('fala').textContent = aberto ? passo.texto : guiaConcluido ? 'Experimente mudar o valor ou o cenário e confira o que muda na compra.' : 'Posso acompanhar seus ' + brl(valor) + ' no cenário ' + cenario + ', da entrada ao saldo que fica na conta.';
+    poseLina(aberto ? passo.pose : guiaConcluido ? 'comemorando' : 'ola');
+    const linhas = el('etapas').children;
+    for (let i = 0; i < linhas.length; i++) {
+      if (aberto && i === passo.linha) linhas[i].setAttribute('aria-current', 'step');
+      else linhas[i].removeAttribute('aria-current');
+    }
+    el('lina-retorno').textContent = '';
+    el('lina-opcoes').replaceChildren();
+    if (aberto) {
+      el('lina-voltar').hidden = passoLina === 0;
+      el('lina-avancar').textContent = passoLina === roteiroLina.length - 1 ? 'Concluir guia' : 'Continuar';
+      el('lina-questao').hidden = !passo.pergunta;
+      if (passo.pergunta) {
+        el('lina-pergunta').textContent = passo.pergunta;
+        passo.opcoes.forEach((nome, indice) => {
+          const botao = document.createElement('button');
+          botao.type = 'button';
+          botao.className = 'secundario';
+          botao.textContent = nome;
+          botao.setAttribute('aria-pressed', 'false');
+          botao.addEventListener('click', () => {
+            const acertou = indice === passo.certa;
+            for (const alternativa of el('lina-opcoes').children) alternativa.setAttribute('aria-pressed', String(alternativa === botao));
+            el('lina-retorno').textContent = acertou ? passo.acerto : passo.dica;
+            poseLina(acertou ? 'comemorando' : 'alerta');
+          });
+          el('lina-opcoes').append(botao);
+        });
+      }
+    }
+    if (focar) (aberto ? el('lina-titulo') : el('lina-iniciar')).focus();
+  }
+
+  function iniciarGuia(evento) {
+    evento.preventDefault();
+    passoLina = 0;
+    guiaConcluido = false;
+    mostrarGuia(true);
+  }
+  el('atalho-lina').addEventListener('click', iniciarGuia);
+  el('lina-iniciar').addEventListener('click', iniciarGuia);
+  el('lina-voltar').addEventListener('click', () => { passoLina--; mostrarGuia(true); });
+  el('lina-avancar').addEventListener('click', () => {
+    passoLina++;
+    if (passoLina >= roteiroLina.length) { passoLina = -1; guiaConcluido = true; }
+    mostrarGuia(true);
+  });
+  el('lina-fechar').addEventListener('click', () => { passoLina = -1; mostrarGuia(true); });
+
   function atualizarRecibo() {
     const r = resultado;
     const ok = r.status === 'ok';
@@ -57,9 +161,6 @@
     el('custo').textContent = brl(r.custoTotalReaisCentavos) + ' · ' + percentual(r.custoPercentual);
     el('sobra').textContent = ok ? usd(r.residualDolaresCentavos) : brl(r.devolvidoReaisCentavos);
     el('sobra-equivalente').textContent = ok ? 'Equivale a ' + brl(saldoNaCotacaoBase(r)) + ' na cotação-base.' : '';
-    el('fala').textContent = ok
-      ? 'Você partiu de ' + brl(valor) + '. Vamos conferir o câmbio, as taxas e o que sobrou.'
-      : 'Neste cenário, o aporte é pequeno para cobrir a tarifa e comprar a primeira cota.';
     const linhas = [['Aporte inicial', 'Este é o valor fictício que entra na conta.', brl(valor)]];
     if (ok) {
       linhas.push(
@@ -72,6 +173,10 @@
       linhas.push(['Aporte preservado', 'A simulação encerra sem comprar cotas ou cobrar taxas. O aporte inteiro permanece disponível.', brl(r.devolvidoReaisCentavos)]);
     }
     mostrarEtapas(linhas);
+    roteiroLina = prepararGuia(r);
+    if (passoLina >= 0) passoLina = 0;
+    guiaConcluido = false;
+    mostrarGuia();
     const cotasEmReais = r.cotas * 10 * r.cotacaoCentavos;
     const sobraEmReais = ok ? saldoNaCotacaoBase(r) : valor;
     el('equacao').textContent = ok

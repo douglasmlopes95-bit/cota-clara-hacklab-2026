@@ -8,6 +8,7 @@ Simulador educativo para o desafio 2 do HackLab Glina 2026, **Quanto vira em dó
 
 ## O que experimentar
 
+- [Leia um recibo de R$ 800 com a Lina](https://douglasmlopes95-bit.github.io/cota-clara-hacklab-2026/?centavos=80000&cenario=A#guia-lina). Clique em **Começar o guia**, escolha a cotação usada na compra e descubra por que US$ 5,29 e R$ 26,45 representam o mesmo saldo. A cada tentativa, a personagem explica a resposta com os valores do recibo atual.
 - Compare os três cenários. A diferença entre eles é a cotação-base. O aporte, a tarifa e o preço por cota permanecem comparáveis.
 - Abra o **Recibo de bolso** para conferir a operação em uma tela. **Copiar recibo** inclui o texto e, na versão web, um link que reproduz o mesmo valor e cenário.
 - Descubra quanto falta para a próxima cota. No cenário A, R$ 10.251,48 ainda compram 197 cotas. Com R$ 10.251,49, a compra chega a 198. O botão permite conferir esse limite.
@@ -50,6 +51,8 @@ O roteiro na pasta `apoio` permite observar se quem nunca investiu consegue dist
 As taxas, os documentos e as operações são fictícios. Os três cenários são estáticos. O simulador não consulta cotações atuais, envia ordens, identifica pessoas nem armazena o recibo em servidor. Ao compartilhar o link, o valor fictício escolhido e o cenário ficam visíveis na URL.
 
 ## Fontes, créditos e uso de IA
+
+Lina é a mascote da Glina. As ilustrações de “Olá”, “Explicando”, “Pensando”, “Comemorando”, “Alerta” e “Cofrinho” vieram da [galeria oficial do HackLab](https://www.hacklabglina.com/#lina), que disponibiliza as poses para uso nos projetos do evento. Os arquivos em `apoio/lina/` são cópias menores em WebP com as proporções, cores e transparência preservadas. As falas da Lina no Cota Clara foram escritas para este simulador.
 
 O enunciado da Glina fornece os exemplos A e B e a personagem educativa Lina. O cenário C, as regras didáticas do resgate, o projeto visual e os materiais de demonstração foram preparados para esta implementação. O complemento de orçamento usa valores que a própria pessoa digita e não consulta contas bancárias. O Banco Central explica que mapear ganhos e despesas ajuda a identificar o que sobra para as prioridades e despesas previsíveis menos frequentes. [Enunciado do desafio 2](https://www.hacklabglina.com/#quanto-vira-em-dolar) · [Cidadania Financeira, Banco Central do Brasil](https://www.bcb.gov.br/meubc/faqs/s/educacao-financeira-sub) · [Edital HackLab Glina 2026](https://www.hacklabglina.com/assets/docs/Edital_Hacklab_Glina_2026.pdf)
 

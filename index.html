@@ -38,6 +38,7 @@
         <div class="quantidade"><strong id="cotas">—</strong> <span id="unidade-cotas">cotas</span></div>
         <p id="resumo">Calculando o recibo…</p>
         <div class="resultado-notas"><div><span>Custo total</span><b id="custo">—</b></div><div><span>Saldo que sobra</span><b id="sobra">—</b><span id="sobra-equivalente"></span></div></div>
+        <a class="atalho-lina" id="atalho-lina" href="#guia-lina">Entender este resultado com a Lina</a>
       </section>
     </div>
     <p id="anuncio" class="sr" role="status"></p>
@@ -46,7 +47,27 @@
       <div class="acoes"><button type="button" class="secundario" id="ver-compacto">Recibo de bolso</button><button type="button" class="secundario" id="copiar">Copiar recibo</button><button type="button" class="secundario" id="imprimir">Imprimir</button></div></div>
       <p id="aviso-copia" class="aviso" role="status"></p>
       <div class="recibo painel">
-        <div class="faixa"><span class="lina" aria-hidden="true">L</span><p><b>Lina explica</b><span id="fala">Acompanhe a conta linha por linha.</span></p></div>
+        <section class="guia-lina" id="guia-lina" aria-labelledby="lina-titulo">
+          <div class="lina-retrato"><img id="lina-pose" src="apoio/lina/ola.webp" width="256" height="384" alt="" decoding="async"></div>
+          <div class="lina-corpo">
+            <p class="lina-assina">Lina <span id="lina-progresso"></span></p>
+            <h3 id="lina-titulo" tabindex="-1">Vamos ler seu recibo?</h3>
+            <p id="fala">Acompanhe o caminho do seu dinheiro.</p>
+            <button type="button" id="lina-iniciar" class="secundario" aria-controls="lina-painel" aria-expanded="false">Começar o guia</button>
+            <div id="lina-painel" hidden>
+              <div id="lina-questao" hidden>
+                <p id="lina-pergunta"></p>
+                <div id="lina-opcoes" role="group" aria-labelledby="lina-pergunta"></div>
+                <p id="lina-retorno" role="status" aria-atomic="true"></p>
+              </div>
+              <div class="lina-controles">
+                <button type="button" class="secundario" id="lina-voltar">Voltar</button>
+                <button type="button" class="secundario" id="lina-avancar">Continuar</button>
+                <button type="button" id="lina-fechar">Fechar guia</button>
+              </div>
+            </div>
+          </div>
+        </section>
         <ol id="etapas" class="etapas"></ol>
         <div class="equacao"><div class="divisao" aria-hidden="true"><i id="barra-cotas"></i><i id="barra-sobra"></i><i id="barra-custos"></i></div><p id="equacao"></p></div>
       </div>

@@ -1,0 +1,8 @@
+{
+  "name": "cota-clara",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test calculo.test.cjs proxima-cota.test.cjs"
+  }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153e36">
+  <meta name="description" content="Acompanhe um aporte fictício, compare três cotações e confira o recibo até o último centavo.">
+  <title>Cota Clara · Quanto vira em dólar?</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="calculo.js" defer></script>
+  <script src="interface.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Pular para o simulador</a>
+  <header class="topo"><div class="barra">
+    <a class="marca" href="#principal" aria-label="Cota Clara, início"><span class="simbolo" aria-hidden="true"><i></i><i></i><i></i></span>Cota Clara</a>
+    <nav aria-label="Principal"><a href="#comparar">Cenários</a><a href="#conferir">Conferência</a></nav>
+  </div></header>
+  <main id="principal">
+    <div class="cabecalho">
+      <p class="sobretitulo"><span></span> Simulador educativo</p>
+      <h1>Quanto vira em dólar?</h1>
+      <p>Veja o que acontece com cada real até ele virar uma cota.</p>
+    </div>
+    <noscript>Ative o JavaScript para simular um valor.</noscript>
+    <div class="simulador">
+      <form id="entrada" class="entrada painel" novalidate>
+        <label for="valor">Quanto você quer investir?</label>
+        <div class="campo"><span>R$</span><input type="text" id="valor" name="valor" inputmode="decimal" autocomplete="off" value="10.200,00" aria-describedby="ajuda-valor erro-valor" required maxlength="30"></div>
+        <p class="ajuda" id="ajuda-valor">Use um valor fictício em reais.</p>
+        <p class="erro" id="erro-valor" hidden></p>
+        <div class="atalhos" aria-label="Valores de exemplo"><button type="button" data-valor="50000">R$ 500</button><button type="button" data-valor="1020000">R$ 10.200</button><button type="button" data-valor="2500000">R$ 25.000</button></div>
+        <button class="principal" type="submit">Calcular meu recibo</button>
+      </form>
+      <section class="resultado" aria-labelledby="titulo-resultado">
+        <div class="resultado-topo"><p id="titulo-resultado">Seu aporte compra</p><span class="selo" id="cenario-atual">Cenário A</span></div>
+        <div class="quantidade"><strong id="cotas">—</strong> <span id="unidade-cotas">cotas</span></div>
+        <p id="resumo">Calculando o recibo…</p>
+        <div class="resultado-notas"><div><span>Custo total</span><b id="custo">—</b></div><div><span>Saldo que sobra</span><b id="sobra">—</b></div></div>
+      </section>
+    </div>
+    <p id="anuncio" class="sr" role="status"></p>
+    <section id="recibo" class="secao">
+      <div class="linha-titulo"><div><p class="sobretitulo">Memória de cálculo</p><h2>O caminho do seu dinheiro</h2></div>
+      <div class="acoes"><button type="button" class="secundario" id="ver-compacto">Recibo de bolso</button><button type="button" class="secundario" id="copiar">Copiar recibo</button><button type="button" class="secundario" id="imprimir">Imprimir</button></div></div>
+      <p id="aviso-copia" class="aviso" role="status"></p>
+      <div class="recibo painel">
+        <div class="faixa"><span class="lina" aria-hidden="true">L</span><p><b>Lina explica</b><span id="fala">Acompanhe a conta linha por linha.</span></p></div>
+        <ol id="etapas" class="etapas"></ol>
+        <div class="equacao"><div class="divisao" aria-hidden="true"><i id="barra-cotas"></i><i id="barra-sobra"></i><i id="barra-custos"></i></div><p id="equacao"></p></div>
+      </div>
+      <details class="detalhes"><summary>Quanto falta para comprar mais uma cota?</summary><div class="interior"><p id="proxima-explicacao"></p><button type="button" class="secundario" id="proxima-teste">Testar esse valor</button></div></details>
+      <details class="detalhes"><summary>Conferir os custos e definir um alerta</summary><div class="interior"><p id="composicao"></p><label for="limite">Avise quando o custo passar de (%)</label> <input id="limite" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="Ex. 4" aria-describedby="alerta"><p id="alerta" role="status"></p></div></details>
+    </section>
+    <section id="comparar" class="secao">
+      <div class="linha-titulo"><div><p class="sobretitulo">Comparação</p><h2>Se só o dólar mudar?</h2></div></div>
+      <p class="intro">O valor do aporte e as taxas são iguais nos três cenários. Escolha um para abrir o recibo.</p>
+      <div class="cenarios" id="lista-cenarios" role="group" aria-label="Escolher cenário de câmbio"></div>
+      <p class="conclusao" id="diferenca"></p>
+    </section>
+    <section id="conferir" class="secao">
+      <div class="linha-titulo"><div><p class="sobretitulo">Conferência</p><h2>Confira por conta própria</h2></div></div>
+      <details class="detalhes"><summary>Simular o caminho de volta, de cotas a reais</summary><div class="interior">
+        <p>Este resgate fictício usa a cotação do cenário selecionado e vende apenas cotas inteiras. O saldo em dólar do recibo permanece separado.</p>
+        <form id="form-resgate" novalidate><label for="num-resgate">Quantas cotas quer resgatar?</label><div class="linha-form"><input id="num-resgate" type="text" inputmode="numeric" value="197" maxlength="12"><button type="submit" class="secundario">Conferir resgate</button></div></form><p id="resgate-saida" role="status"></p>
+      </div></details>
+      <details class="detalhes"><summary>Consultar os parâmetros, a planilha e os documentos fictícios</summary><div class="interior">
+        <p>Os três cenários usam imposto simulado de 1% sobre o aporte, acréscimo de 2% no câmbio de compra, tarifa de US$ 10 e preço de US$ 10 por cota. Todos os valores são didáticos.</p>
+        <p>Arredondamos para centavos a cada etapa. Quando o valor fica exatamente no meio de dois centavos, usamos o maior. Compramos apenas cotas inteiras e mantemos a sobra em dólares. Se o aporte não comprar sequer uma cota, ele fica inteiro em reais.</p>
+        <div class="links-apoio"><a href="apoio/conferencia.xlsx" download>Baixar a planilha de conferência</a><a href="apoio/documentos.html">Abrir os documentos e o checklist</a></div>
+        <p>O checklist mostra a situação dos documentos de uma pessoa inventada. Uma pendência cadastral aparece separada das taxas e do número de cotas.</p>
+      </div></details>
+    </section>
+  </main>
+  <footer><div><span>Cota Clara</span><span>HackLab Glina 2026 · Desafio 2</span></div><p>Simulação educativa com dados fictícios. Câmbio, impostos e tarifas ilustrativos.</p><p><a href="pitch.html">Ver apresentação do projeto</a> · <a href="https://github.com/douglasmlopes95-bit/cota-clara-hacklab-2026">Ver código e testes</a></p></footer>
+  <dialog id="compacto" aria-labelledby="compacto-titulo"><div class="topo-compacto"><p class="sobretitulo">Cota Clara · Simulação fictícia</p><button type="button" class="secundario" id="fechar-compacto">Fechar</button></div>
+    <h2 id="compacto-titulo">Recibo de bolso</h2><p id="compacto-entrada"></p>
+    <dl id="compacto-linhas"></dl><p id="compacto-fala"></p>
+  </dialog>
+</body>
+</html>

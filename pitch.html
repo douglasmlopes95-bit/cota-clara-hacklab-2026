@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153e36">
+  <title>Cota Clara · Apresentação</title>
+  <style>
+    :root{color-scheme:light;--paper:#f6f8f2;--ink:#153e36;--lime:#d7f689;--line:#c4d0c4;--muted:#456459}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1.05rem/1.45 system-ui,sans-serif}
+    .wrap{max-width:70rem;margin:auto;padding:0 clamp(1.1rem,5vw,4rem)}
+    header,nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+    .brand{font:bold 1.65rem Georgia,serif;letter-spacing:-.05em}.sub,.kicker,.count{color:var(--muted);font-size:.9rem}
+    main{padding:clamp(1.8rem,5vw,4rem) 0 2rem}
+    h1,h2{font:normal clamp(2.1rem,5.2vw,4.4rem)/1.02 Georgia,serif;letter-spacing:-.047em;margin:.5rem 0 1.2rem;max-width:17ch;text-wrap:balance}
+    .lead{font-size:clamp(1.02rem,2vw,1.3rem);max-width:53ch;margin:0 0 1.45rem}
+    .pair,.cols{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+    .tile,.card{padding:clamp(1.1rem,3vw,2rem);border:1px solid var(--line);border-radius:1rem}
+    .tile{background:var(--lime)}.tile.alt,.closing{background:var(--ink);color:var(--paper)}
+    .value{display:block;font:normal clamp(3.3rem,9vw,6rem)/1 Georgia,serif;letter-spacing:-.05em;margin:.5rem 0}
+    .step{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.5rem;border-top:1px solid var(--line);padding:.65rem .1rem}
+    .step b{font-variant-numeric:tabular-nums;white-space:nowrap}
+    table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+    th,td{text-align:right;padding:.58rem .6rem;border-bottom:1px solid var(--line)}
+    th:first-child,td:first-child{text-align:left;padding-left:0}th{font-size:.9rem}
+    .note{color:var(--muted);margin:1.05rem 0 0;max-width:70ch}
+    .card strong{display:block;font:normal 1.65rem Georgia,serif;margin-bottom:.5rem}.card p{margin:0}
+    .closing{padding:clamp(1.4rem,4vw,3rem);border-radius:1.2rem}
+    .closing .kicker{color:var(--lime)}.closing p{max-width:48ch}
+    a{color:inherit}.action,button{display:inline-block;font:inherit;font-weight:650;text-decoration:none;border:1px solid var(--ink);border-radius:99rem;padding:.6rem 1.1rem;cursor:pointer}
+    .action{color:var(--ink);background:var(--lime);margin:.4rem 0}
+    nav{border-top:1px solid var(--line);border-bottom:0;position:sticky;bottom:0;background:var(--paper);gap:.5rem}
+    button{background:transparent;color:var(--ink)}button:last-child{background:var(--ink);color:var(--paper)}button:disabled{opacity:.35;cursor:default}
+    [hidden]{display:none!important}:focus-visible{outline:3px solid #14725e;outline-offset:3px}
+    @media(max-width:39rem){.cols{grid-template-columns:1fr}.sub{font-size:.8rem}th,td{padding:.5rem .25rem;font-size:.88rem}.tile{padding:.85rem}.step{font-size:.95rem}}
+    @media print{@page{size:A4 landscape;margin:12mm}.wrap{max-width:none;padding:0}header,nav{display:none}main{padding:0}.slide,.slide[hidden]{display:block!important;break-after:page}.slide:last-child{break-after:auto}h1,h2{font-size:42pt}.closing,.tile{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><span class="brand">Cota Clara</span><span class="sub">HackLab Glina 2026 · Desafio 2</span></header>
+    <main>
+      <section class="slide" aria-labelledby="s1">
+        <div class="kicker">O primeiro aporte</div>
+        <h1 id="s1">R$ 10.200 compram 197 ou 179 cotas?</h1>
+        <p class="lead">As duas respostas estão certas. Para quem investe pela primeira vez, o número final deixa uma dúvida: o que mudou entre uma conta e outra?</p>
+        <div class="pair">
+          <div class="tile">Cenário A<span class="value">197</span>cotas de US$ 10</div>
+          <div class="tile alt">Cenário B<span class="value">179</span>cotas de US$ 10</div>
+        </div>
+        <p class="note">Todos os valores desta apresentação são fictícios.</p>
+      </section>
+      <section class="slide" aria-labelledby="s2">
+        <div class="kicker">O recibo explicado</div>
+        <h2 id="s2">Do primeiro real à última cota</h2>
+        <p class="lead">A pessoa informa apenas o aporte. No cenário A, cada etapa do recibo explica o que aconteceu com o dinheiro.</p>
+        <div class="step"><span>Entram R$ 10.200. O imposto simulado é de 1%.</span><b>− R$ 102</b></div>
+        <div class="step"><span>Os R$ 10.098 restantes compram dólares a R$ 5,10 cada, com o acréscimo cambial incluído.</span><b>US$ 1.980</b></div>
+        <div class="step"><span>A tarifa de US$ 10 deixa este saldo para comprar cotas.</span><b>US$ 1.970</b></div>
+        <div class="step"><span>Cada cota vale US$ 10. Neste exemplo, a divisão é exata.</span><b>197 cotas</b></div>
+      </section>
+      <section class="slide" aria-labelledby="s3">
+        <div class="kicker">Comparação com o mesmo aporte</div>
+        <h2 id="s3">O dólar mais caro explica as 18 cotas a menos</h2>
+        <table aria-label="Comparação de R$ 10.200 nos cenários A e B">
+          <thead><tr><th scope="col">O que o recibo mostra</th><th scope="col">Cenário A</th><th scope="col">Cenário B</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Preço do dólar com acréscimo</th><td>R$ 5,10</td><td>R$ 5,61</td></tr>
+            <tr><th scope="row">Disponível após a tarifa</th><td>US$ 1.970</td><td>US$ 1.790</td></tr>
+            <tr><th scope="row">Cotas compradas</th><td>197</td><td>179</td></tr>
+            <tr><th scope="row">Custo total em reais</th><td>R$ 350</td><td>R$ 355</td></tr>
+          </tbody>
+        </table>
+        <p class="note">O custo reúne o imposto, o acréscimo cambial e a tarifa. A sobra de dólares continua disponível. Com R$ 500 no cenário A, a pessoa compra 8 cotas e ainda tem US$ 7,06.</p>
+      </section>
+      <section class="slide" aria-labelledby="s4">
+        <div class="kicker">Evidências de funcionamento</div>
+        <h2 id="s4">Dá para conferir até o último centavo</h2>
+        <div class="cols">
+          <div class="card"><strong>Conta reproduzível</strong><p>Testes automatizados verificam os dois exemplos oficiais, a sobra em dólar, o arredondamento, o resgate e os aportes pequenos demais para comprar uma cota.</p></div>
+          <div class="card"><strong>Uma diferença de R$ 0,01</strong><p>No cenário A, R$ 10.251,48 compram 197 cotas. Ao acrescentar um centavo, a quantidade chega a 198. O botão da próxima cota permite repetir esse teste.</p></div>
+        </div>
+        <p class="note">A compreensão por quem nunca investiu ainda precisa ser testada. A tarefa proposta é explicar a diferença entre os cenários e localizar a sobra sem receber ajuda.</p>
+      </section>
+      <section class="slide" aria-labelledby="s5">
+        <div class="closing">
+          <div class="kicker">Experimente o Cota Clara</div>
+          <h2 id="s5">Quanto sobra de um aporte de R$ 500?</h2>
+          <p class="lead">Digite o valor, abra o recibo e confira quantas cotas ele compra. Depois, mude só o cenário e veja qual linha mudou.</p>
+          <a class="action" href="index.html">Abrir o simulador</a>
+        </div>
+      </section>
+    </main>
+    <nav hidden aria-label="Controles da apresentação">
+      <button id="prev" type="button">Anterior</button><span class="count" aria-live="polite" aria-atomic="true"></span><button id="next" type="button">Próximo</button>
+    </nav>
+  </div>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const prev = document.querySelector('#prev');
+    const next = document.querySelector('#next');
+    let current = 0;
+    function show(index) {
+      current = Math.max(0, Math.min(index, slides.length - 1));
+      slides.forEach((slide, i) => { slide.hidden = i !== current; });
+      prev.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+      document.querySelector('.count').textContent = 'Slide ' + (current + 1) + ' de ' + slides.length;
+      window.scrollTo(0, 0);
+    }
+    prev.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'ArrowRight' || event.key === 'PageDown') show(current + 1);
+      else if (event.key === 'ArrowLeft' || event.key === 'PageUp') show(current - 1);
+      else if (event.key === 'Home') show(0);
+      else if (event.key === 'End') show(slides.length - 1);
+      else return;
+      event.preventDefault();
+    });
+    show(0);
+    document.querySelector('nav').hidden = false;
+  </script>
+</body>
+</html>
